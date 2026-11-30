@@ -11,6 +11,19 @@
 | `notice.json` | 应用内公告（Worker `/notice.json` 转发） |
 | `cloudflare/worker.js` | Cloudflare Worker 代码（绑定 workdesk-api.poylink.xyz） |
 
+## 当前下载地址
+
+| 通道 | 地址 | 状态 |
+|---|---|---|
+| 直链（Worker 反代 GitHub Releases） | `https://workdesk-api.poylink.xyz/dl/SuperdreamProject-Setup-1.0.0.exe` | 等 Worker 部署后开通 |
+| GitHub Releases 原始地址 | `https://github.com/roypoy19900-code/superdream-update/releases/download/latest/SuperdreamProject-Setup-1.0.0.exe` | 已上传（132,655,812 B） |
+| 网盘备份 | 见官网通道 B（提取码 xdnt） | 可用 |
+
+安装包 sha256：`ebe022efee9454d85dfb60b82dd1a9f66f29cc9b9db722e313837bfb51436568`
+
+> 官网下载区自带连通性探测：`/version.json` 通 → 直链按钮点亮；不通 → 按钮置灰并引导走网盘。
+> Worker 部署完成后无需改站点代码，刷新即自动点亮。
+
 ## 发版流程（每次更新）
 
 1. 更新 `site/index.html`（如官网有改动）
