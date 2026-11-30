@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>超梦计划 · 把一整天收进一张工作台</title>
-<meta name="description" content="超梦计划 SUPERDREAM PROJECT — 本地优先的个人工作台。快捷启动、小工具、智能体仓库、文件夹、便签、待办，六大板块挤在一个窗口里。免安装，数据不出你的电脑。">
+<meta name="description" content="超梦计划 SUPERDREAM PROJECT — 本地优先的个人工作台。快捷启动、小工具、智能体仓库、文件夹、便签、待办，六大板块挤在一个窗口里。Windows 安装包 126 MB，默认装 D 盘，自启可选，卸载可彻底清空，数据不出你的电脑。">
 <style>
 /* ══════════════════════════════════════════════
    双生超梦 · 设计系统
@@ -106,6 +106,8 @@ header.nav{
 }
 .btn-ghost:hover{background:rgba(255,46,136,.16);border-color:var(--spark);transform:translateY(-2px)}
 .btn-ghost .arr{color:var(--spark)}
+button.btn-ghost{cursor:pointer}
+button.btn-ghost.copied{border-color:var(--bio);background:rgba(56,242,197,.14)}
 
 /* ══════════ Hero ══════════ */
 .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:78px 0 96px;position:relative}
@@ -411,7 +413,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px}
       <a href="#log"><span class="n">05</span>更新日志</a>
       <a href="#faq"><span class="n">06</span>FAQ</a>
     </nav>
-    <a class="btn-lamp" href="#download">下载 <small>180 MB</small></a>
+    <a class="btn-lamp" href="#download">下载 <small>126 MB</small></a>
   </div>
 </header>
 
@@ -420,17 +422,17 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px}
 <!-- ═══ Hero ═══ -->
 <section class="wrap hero" id="hero">
   <div class="hero-copy">
-    <p class="eyebrow"><i></i>SIGNAL // 本地优先 · 免安装 · 零外链 · 静默更新</p>
+    <p class="eyebrow"><i></i>SIGNAL // 本地优先 · 一键安装 · 零外链 · 静默更新</p>
     <h1>把一整天，<br><span class="hl">收进一张工作台</span></h1>
     <p class="lede">快捷启动、小工具、智能体仓库、文件夹、便签、待办——<b>六个板块挤在一个窗口里</b>，不用再在十几个标签页和应用之间来回跳。数据留在你自己的电脑上，无账号，无云端。</p>
     <div class="cta-row">
-      <a class="btn-lamp" href="#download">下载 Windows 版 <small>180 MB</small></a>
+      <a class="btn-lamp" href="#download">下载 Windows 版 <small>126 MB</small></a>
       <a class="btn-ghost" href="#features">看看它能做什么 <span class="arr" aria-hidden="true">→</span></a>
     </div>
     <ul class="proof">
-      <li>免安装</li>
+      <li>安装包 126 MB</li>
       <li>数据不出电脑</li>
-      <li>单文件夹拷走即用</li>
+      <li>默认装 D 盘 · 自启可选</li>
     </ul>
   </div>
 
@@ -521,8 +523,8 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px}
         <p>你的便签、待办、启动项，全部存在你自己的电脑上。没有账号体系，没有云端同步，断网照常用。工作台是工具，不是数据的收容所。</p>
       </div>
       <div class="rule reveal">
-        <h4>免安装 <span class="k">NO-SETUP</span></h4>
-        <p>整个软件是一个文件夹，拷到 U 盘、传到新电脑，双击就能跑。不想用了，删掉文件夹就是卸载，注册表里不留一根毛。</p>
+        <h4>装卸都干净 <span class="k">CLEAN</span></h4>
+        <p>一个 126 MB 的安装包，装完就是一个普通文件夹——拷到 U 盘、换台电脑照样跑。卸载时会先问你一句：要不要连本地数据一起删？选「是」，程序、便签、注册表项、快捷方式，一个字节不剩。</p>
       </div>
       <div class="rule reveal">
         <h4>静默更新 <span class="k">SILENT</span></h4>
@@ -603,7 +605,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px}
         <div class="log-ver">v1.0<small>2026-11-30</small></div>
         <div class="log-body">
           <h4>首发</h4>
-          <p>快捷启动 / 小工具 / 智能体仓库 / 文件夹 / 便签 / 待办，六大板块上线。本地优先架构，免安装目录，静默更新通道预留。</p>
+          <p>快捷启动 / 小工具 / 智能体仓库 / 文件夹 / 便签 / 待办，六大板块上线。本地优先架构，数据留在本机。Windows 安装包 126 MB，默认装到 D 盘、目录可自选，开机自启按需勾选，卸载可连本地数据一起清空。</p>
         </div>
       </div>
       <div class="log-item future reveal">
@@ -635,7 +637,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px}
       </details>
       <details>
         <summary>怎么卸载？</summary>
-        <div class="a">删掉整个文件夹即可，<b>不留残余</b>——注册表里不会有它的名字。</div>
+        <div class="a">开始菜单里有「卸载超梦计划」，也可以从 <b>设置 → 应用</b> 里卸。卸载时会问你一句要不要连本地数据一起删——选「是」，程序、便签、待办、注册表项、快捷方式全部清空，一个字节不剩；选「否」，数据留着，重装后接着用。</div>
       </details>
       <details>
         <summary>为什么没有客户管理台？</summary>
@@ -660,16 +662,17 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px}
       <h2>下载「超梦计划」</h2>
       <p class="dl-ver">VERSION 1.0 · 2026-11-30 · SUPERDREAM PROJECT</p>
       <div class="dl-cta">
-        <a class="btn-lamp big" href="https://dl.poylink.xyz/SuperdreamProject-1.0.0.zip">直接下载 · 180 MB</a>
-        <a class="btn-ghost" href="#">网盘下载 · 备用</a>
+        <a class="btn-lamp big" href="https://pan.baidu.com/s/1K62X8b5oaQ6iSAY9XmogfQ?pwd=xdnt" target="_blank" rel="noopener">网盘下载 · 126 MB</a>
+        <button class="btn-ghost" type="button" id="copy-pwd" data-pwd="xdnt">提取码 <b style="color:var(--bio);letter-spacing:.12em">xdnt</b> · 点击复制</button>
       </div>
-      <p class="dl-note"><em>▲</em> 网盘备用链接就绪后接入 · 直接下载通道待 R2 开通</p>
+      <p class="dl-note"><em>▲</em> 安装包 126 MB · 默认装到 D:\SuperdreamProject（安装时可改）· 开机自启由你勾选 · 卸载可选彻底清空</p>
       <div class="dl-specs">
         <span>Windows 10 / 11</span>
         <span>64 位</span>
-        <span>免安装</span>
+        <span>安装包 126 MB</span>
+        <span>默认 D 盘</span>
+        <span>自启可选</span>
         <span>数据本地存储</span>
-        <span>静默更新</span>
       </div>
     </div>
   </div>
@@ -696,6 +699,30 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px}
     });
   },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
   els.forEach(function(e,i){e.style.transitionDelay=(i%3)*70+'ms';io.observe(e)});
+})();
+
+/* 提取码一键复制：失败时退回手动选择 */
+(function(){
+  var btn=document.getElementById('copy-pwd');
+  if(!btn)return;
+  var raw=btn.getAttribute('data-pwd')||'';
+  var label=btn.innerHTML;
+  btn.addEventListener('click',function(){
+    function done(ok){
+      btn.classList.toggle('copied',ok);
+      btn.innerHTML=ok?'提取码已复制 ✓':'复制失败，请手动输入 xdnt';
+      setTimeout(function(){btn.classList.remove('copied');btn.innerHTML=label},1800);
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(raw).then(function(){done(true)},function(){done(false)});
+    }else{
+      var ta=document.createElement('textarea');
+      ta.value=raw;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.select();
+      var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+      document.body.removeChild(ta);done(ok);
+    }
+  });
 })();
 </script>
 </body>
