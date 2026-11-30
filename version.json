@@ -1,7 +1,8 @@
 {
   "version": "1.0.0",
-  "url": "https://workdesk-api.poylink.xyz/dl/SuperdreamProject-1.0.0.zip",
-  "netdisk": "",
-  "sha256": "",
+  "url": "https://workdesk-api.poylink.xyz/dl/SuperdreamProject-Setup-1.0.0.exe",
+  "size": 132655812,
+  "netdisk": "https://pan.baidu.com/s/1K62X8b5oaQ6iSAY9XmogfQ?pwd=xdnt",
+  "sha256": "ebe022efee9454d85dfb60b82dd1a9f66f29cc9b9db722e313837bfb51436568",
   "notes": "首发版本：快捷启动 / 小工具 / 智能体仓库 / 文件夹 / 便签 / 待办 六大板块上线。本地优先，免安装。"
 }
