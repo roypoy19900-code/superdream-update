@@ -349,6 +349,23 @@ details .a b{color:var(--text)}
 .dl-specs span{display:flex;align-items:center;gap:7px}
 .dl-specs span::before{content:"";width:4px;height:4px;background:var(--bio);transform:rotate(45deg)}
 
+/* 双通道下载：直链为主，网盘兜底 */
+.dl-channels{display:grid;grid-template-columns:1.12fr .88fr;gap:16px;margin-bottom:16px}
+.dl-ch{position:relative;border:1px solid var(--line);background:rgba(9,6,18,.62);padding:22px 22px 20px;
+  clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
+.dl-ch.primary{border-color:rgba(255,200,50,.40);
+  background:linear-gradient(180deg,rgba(255,200,50,.075),rgba(9,6,18,.72))}
+.dl-ch-tag{display:block;font-family:var(--font-m);font-size:10px;letter-spacing:.16em;color:var(--bio);margin-bottom:14px}
+.dl-ch.primary .dl-ch-tag{color:var(--lamp)}
+.dl-ch-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.dl-ch-note{font-family:var(--font-m);font-size:10px;color:var(--dim);letter-spacing:.05em;line-height:1.75;margin-top:13px}
+.dl-ch-note b{color:var(--bio)}
+.dl-ch-note.warn b{color:var(--spark)}
+.btn-lamp[aria-disabled="true"],.btn-lamp[aria-disabled="true"]:hover{
+  background:rgba(255,200,50,.13);color:rgba(255,236,190,.42);cursor:not-allowed;
+  box-shadow:none;transform:none;filter:none}
+.btn-lamp[data-busy="1"]{opacity:.72;pointer-events:none}
+
 /* ══════════ 页脚 ══════════ */
 footer{border-top:1px solid var(--line);padding:30px 0 40px}
 .foot-in{display:flex;gap:18px;flex-wrap:wrap;align-items:baseline}
@@ -376,6 +393,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px}
   .app-side{display:none}
   .signal-box{padding:30px 22px}
   .dl-panel{padding:32px 22px}
+  .dl-channels{grid-template-columns:1fr}
   .log-item{grid-template-columns:86px 1fr;gap:14px}
   section{padding:56px 0}
 }
@@ -661,9 +679,22 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px}
     <div class="dl-panel reveal">
       <h2>下载「超梦计划」</h2>
       <p class="dl-ver">VERSION 1.0 · 2026-11-30 · SUPERDREAM PROJECT</p>
-      <div class="dl-cta">
-        <a class="btn-lamp big" href="https://pan.baidu.com/s/1K62X8b5oaQ6iSAY9XmogfQ?pwd=xdnt" target="_blank" rel="noopener">网盘下载 · 126 MB</a>
-        <button class="btn-ghost" type="button" id="copy-pwd" data-pwd="xdnt">提取码 <b style="color:var(--bio);letter-spacing:.12em">xdnt</b> · 点击复制</button>
+      <div class="dl-channels">
+        <div class="dl-ch primary">
+          <span class="dl-ch-tag">通道 A · 直链下载</span>
+          <div class="dl-ch-row">
+            <a class="btn-lamp big" id="dl-direct" href="https://workdesk-api.poylink.xyz/dl/SuperdreamProject-Setup-1.0.0.exe" aria-disabled="true">直链下载 · 126 MB</a>
+          </div>
+          <p class="dl-ch-note" id="dl-state">检测通道中……</p>
+        </div>
+        <div class="dl-ch">
+          <span class="dl-ch-tag">通道 B · 网盘备份</span>
+          <div class="dl-ch-row">
+            <a class="btn-ghost" href="https://pan.baidu.com/s/1K62X8b5oaQ6iSAY9XmogfQ?pwd=xdnt" target="_blank" rel="noopener">网盘下载 <span class="arr" aria-hidden="true">↗</span></a>
+            <button class="btn-ghost" type="button" id="copy-pwd" data-pwd="xdnt">提取码 <b style="color:var(--bio);letter-spacing:.12em">xdnt</b> · 复制</button>
+          </div>
+          <p class="dl-ch-note">直链走不通时（公司网络 / 运营商拦截）走这里，永久有效。</p>
+        </div>
       </div>
       <p class="dl-note"><em>▲</em> 安装包 126 MB · 默认装到 D:\SuperdreamProject（安装时可改）· 开机自启由你勾选 · 卸载可选彻底清空</p>
       <div class="dl-specs">
@@ -723,6 +754,37 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px}
       document.body.removeChild(ta);done(ok);
     }
   });
+/* 直链通道探测：API 通了才点亮直链，否则引导走网盘 */
+(function(){
+  var API='https://workdesk-api.poylink.xyz';
+  var btn=document.getElementById('dl-direct');
+  var note=document.getElementById('dl-state');
+  if(!btn||!note)return;
+
+  function setOn(){
+    btn.removeAttribute('aria-disabled');
+    note.className='dl-ch-note';
+    note.style.cursor='default';
+    note.innerHTML='通道已开通 · <b>Cloudflare 边缘加速</b>，复制到迅雷 / IDM 可多线程续传；断线不必重下。';
+    note.onclick=null;
+  }
+  function setOff(){
+    btn.setAttribute('aria-disabled','true');
+    note.className='dl-ch-note warn';
+    note.style.cursor='pointer';
+    note.innerHTML='直链通道<b>尚未开通</b>（等 Cloudflare 部署）· 请先用通道 B 网盘下载 · 点此重试';
+    note.onclick=function(){note.innerHTML='重新检测中……';probe()};
+  }
+  function probe(){
+    if(!window.fetch||!window.AbortController){setOff();return}
+    var ctl=new AbortController();
+    var timer=setTimeout(function(){ctl.abort()},6000);
+    fetch(API+'/version.json',{cache:'no-store',signal:ctl.signal})
+      .then(function(r){clearTimeout(timer);if(r.ok){return r.json()}throw new Error('bad')})
+      .then(function(j){ if(j&&j.version){setOn()}else{setOff()} })
+      .catch(function(){clearTimeout(timer);setOff()});
+  }
+  probe();
 })();
 </script>
 </body>
