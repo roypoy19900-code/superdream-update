@@ -762,21 +762,28 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px}
   if(!btn||!note)return;
 
   function setOn(){
+    btn.removeAttribute('data-busy');
     btn.removeAttribute('aria-disabled');
     note.className='dl-ch-note';
     note.style.cursor='default';
-    note.innerHTML='通道已开通 · <b>Cloudflare 边缘加速</b>，复制到迅雷 / IDM 可多线程续传；断线不必重下。';
+    note.innerHTML='通道已开通 · <b>Cloudflare 边缘加速</b>，可贴到迅雷 / IDM 多线程下载，断线支持续传。';
     note.onclick=null;
   }
   function setOff(){
+    btn.removeAttribute('data-busy');
     btn.setAttribute('aria-disabled','true');
     note.className='dl-ch-note warn';
     note.style.cursor='pointer';
-    note.innerHTML='直链通道<b>尚未开通</b>（等 Cloudflare 部署）· 请先用通道 B 网盘下载 · 点此重试';
+    note.innerHTML='直链通道<b>尚未开通</b>（等 Cloudflare 部署）· 请先用通道 B 网盘 · 点此重试';
     note.onclick=function(){note.innerHTML='重新检测中……';probe()};
   }
   function probe(){
     if(!window.fetch||!window.AbortController){setOff();return}
+    btn.setAttribute('data-busy','1');
+    btn.removeAttribute('aria-disabled');
+    note.className='dl-ch-note';
+    note.style.cursor='default';
+    note.innerHTML='正在检测直链通道……';
     var ctl=new AbortController();
     var timer=setTimeout(function(){ctl.abort()},6000);
     fetch(API+'/version.json',{cache:'no-store',signal:ctl.signal})
