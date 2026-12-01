@@ -27,16 +27,36 @@
 
 ## Cloudflare 现状（2026-12-01）
 
-| 资源 | 名称 | 域名 | 状态 |
-|---|---|---|---|
-| Worker | `superdream-api` | `workdesk-api.poylink.xyz` | 已部署、已绑域名（直链 + 更新 API） |
-| 官网项目 | `superdream-update` | `superdream.poylink.xyz` | 已上线，**这就是官网，勿删** |
-| 根域 | — | `poylink.xyz` | 不使用（用户明确只要子域） |
+| 资源 | 名称 | 域名 | 类型 | 状态 |
+|---|---|---|---|---|
+| Worker | `superdream-api` | `workdesk-api.poylink.xyz` | 手写脚本（模块） | 已上线：更新 API + 直链 |
+| Worker | `superdream-update` | `superdream.poylink.xyz` | **Workers Static Assets**（不是 Pages！） | 已上线：官网 |
+| 根域 | — | `poylink.xyz` | — | 不使用 |
 
 官网正式地址：**https://superdream.poylink.xyz**
 
-> 官网与 Worker 是两套独立部署：官网从本仓库 `site/` 构建，Worker 是手写脚本。
-> 仓库 push 后官网会自动重建；判断版本看 `<head>` 里的 `<meta name="build" ...>`。
+### 关键：官网不会随 git push 自动上线
+
+`superdream-update` 是 Workers Static Assets，**没有连 Git**。推仓库只是备份，线上不会更新，必须跑一次部署：
+
+```bash
+export CLOUDFLARE_API_TOKEN=<token>
+bash deploy/deploy-site.sh
+```
+
+脚本做两件事：把 `site/index.html` 拷进 `worker-site/public/`，再 `wrangler deploy`（配置见 `worker-site/wrangler.toml`）。
+
+### 验证线上版本
+
+```bash
+curl -s --noproxy '*' https://superdream.poylink.xyz/ | grep -o 'meta name="build" content="[^"]*"'
+curl -s --noproxy '*' https://workdesk-api.poylink.xyz/version.json
+curl -sI --noproxy '*' -L https://workdesk-api.poylink.xyz/dl/SuperdreamProject-Setup-1.0.0.exe | grep -i content-length
+```
+
+正常应依次返回：当前 build 标记、版本 JSON、`132655812`。
+
+> 本站域名的 curl 需要 `--noproxy '*'`：本机代理会拦截 Cloudflare 域名并返回 000。
 
 ## 发版流程（每次更新）
 
