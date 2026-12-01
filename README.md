@@ -9,13 +9,14 @@
 | `site/index.html` | 官网单页（部署到 Cloudflare Pages，绑定 poylink.xyz） |
 | `version.json` | 静默更新版本清单（Worker `/version.json` 转发） |
 | `notice.json` | 应用内公告（Worker `/notice.json` 转发） |
-| `cloudflare/worker.js` | Cloudflare Worker 代码（绑定 workdesk-api.poylink.xyz） |
+| `cloudflare/worker.js` | Cloudflare Worker 代码（带中文注释的可读版） |
+| `cloudflare/worker.paste.js` | 同上，**纯 ASCII 粘贴版**（后台编辑器实际部署的就是这份） |
 
 ## 当前下载地址
 
 | 通道 | 地址 | 状态 |
 |---|---|---|
-| 直链（Worker 反代 GitHub Releases） | `https://workdesk-api.poylink.xyz/dl/SuperdreamProject-Setup-1.0.0.exe` | 等 Worker 部署后开通 |
+| 直链（Worker 反代 GitHub Releases） | `https://workdesk-api.poylink.xyz/dl/SuperdreamProject-Setup-1.0.0.exe` | ✅ 已上线（2026-12-01） |
 | GitHub Releases 原始地址 | `https://github.com/roypoy19900-code/superdream-update/releases/download/latest/SuperdreamProject-Setup-1.0.0.exe` | 已上传（132,655,812 B） |
 | 网盘备份 | 见官网通道 B（提取码 xdnt） | 可用 |
 
@@ -23,6 +24,14 @@
 
 > 官网下载区自带连通性探测：`/version.json` 通 → 直链按钮点亮；不通 → 按钮置灰并引导走网盘。
 > Worker 部署完成后无需改站点代码，刷新即自动点亮。
+
+## Cloudflare 现状（2026-12-01）
+
+| 资源 | 名称 | 域名 | 状态 |
+|---|---|---|---|
+| Worker | `superdream-api` | `workdesk-api.poylink.xyz` | 已部署、已绑域名 |
+| Worker | `superdream-update` | `superdream.poylink.xyz` | 冗余，待删除（会占用官网域名） |
+| Pages | — | `poylink.xyz` | 未创建 |
 
 ## 发版流程（每次更新）
 
@@ -34,8 +43,12 @@
 
 ## Cloudflare 部署（一次性）
 
-- **Worker**：Cloudflare Dashboard → Workers 和 Pages → 创建 Worker → 粘贴 `cloudflare/worker.js` → 设置 → 域和路由 → 自定义域 `workdesk-api.poylink.xyz`
+- **Worker**：Cloudflare Dashboard → Workers 和 Pages → 创建 Worker（选 Hello World，**不要** Connect to GitHub）→ 名字 `superdream-api` → Edit code → 全选删除模板 → 粘贴 `cloudflare/worker.paste.js` → Deploy → 设置 → 域和路由 → 添加 → 自定义域 `workdesk-api.poylink.xyz`
 - **Pages**：Workers 和 Pages → 创建 → Pages → 连接 Git 仓库（本仓库）→ 构建输出目录 `site` → 自定义域 `poylink.xyz` / `www.poylink.xyz`
+
+判断 Worker 部署成功的标志：`/version.json` 返回版本 JSON，根路径 `/` 返回 `{"ok":false,"error":"not found"}`（只放行 `/dl/*` 与 `*.json`）。
+
+> 踩过的坑：在后台编辑器里粘贴代码前必须 `Ctrl+A` 全选删除原模板，否则残留的 `export default` 会与粘贴内容冲突，报 `Invalid or unexpected token`（报错行号会远大于文件实际行数，可据此判断是残留而非语法问题）。
 
 ## 更新包打包含义
 
