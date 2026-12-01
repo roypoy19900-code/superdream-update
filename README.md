@@ -6,7 +6,7 @@
 
 | 文件 | 用途 |
 |---|---|
-| `site/index.html` | 官网单页（部署到 Cloudflare Pages，绑定 poylink.xyz） |
+| `site/index.html` | 官网单页（Cloudflare 项目 `superdream-update`，域名 `superdream.poylink.xyz`） |
 | `version.json` | 静默更新版本清单（Worker `/version.json` 转发） |
 | `notice.json` | 应用内公告（Worker `/notice.json` 转发） |
 | `cloudflare/worker.js` | Cloudflare Worker 代码（带中文注释的可读版） |
@@ -29,9 +29,14 @@
 
 | 资源 | 名称 | 域名 | 状态 |
 |---|---|---|---|
-| Worker | `superdream-api` | `workdesk-api.poylink.xyz` | 已部署、已绑域名 |
-| Worker | `superdream-update` | `superdream.poylink.xyz` | 冗余，待删除（会占用官网域名） |
-| Pages | — | `poylink.xyz` | 未创建 |
+| Worker | `superdream-api` | `workdesk-api.poylink.xyz` | 已部署、已绑域名（直链 + 更新 API） |
+| 官网项目 | `superdream-update` | `superdream.poylink.xyz` | 已上线，**这就是官网，勿删** |
+| 根域 | — | `poylink.xyz` | 不使用（用户明确只要子域） |
+
+官网正式地址：**https://superdream.poylink.xyz**
+
+> 官网与 Worker 是两套独立部署：官网从本仓库 `site/` 构建，Worker 是手写脚本。
+> 仓库 push 后官网会自动重建；判断版本看 `<head>` 里的 `<meta name="build" ...>`。
 
 ## 发版流程（每次更新）
 
@@ -44,7 +49,7 @@
 ## Cloudflare 部署（一次性）
 
 - **Worker**：Cloudflare Dashboard → Workers 和 Pages → 创建 Worker（选 Hello World，**不要** Connect to GitHub）→ 名字 `superdream-api` → Edit code → 全选删除模板 → 粘贴 `cloudflare/worker.paste.js` → Deploy → 设置 → 域和路由 → 添加 → 自定义域 `workdesk-api.poylink.xyz`
-- **Pages**：Workers 和 Pages → 创建 → Pages → 连接 Git 仓库（本仓库）→ 构建输出目录 `site` → 自定义域 `poylink.xyz` / `www.poylink.xyz`
+- **Pages / 官网**：Workers 和 Pages → 创建 → 连接 Git 仓库（本仓库）→ 构建输出目录 `site` → 自定义域 `superdream.poylink.xyz`（根域不使用）
 
 判断 Worker 部署成功的标志：`/version.json` 返回版本 JSON，根路径 `/` 返回 `{"ok":false,"error":"not found"}`（只放行 `/dl/*` 与 `*.json`）。
 
