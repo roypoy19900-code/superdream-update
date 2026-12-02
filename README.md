@@ -16,11 +16,11 @@
 
 | 通道 | 地址 | 状态 |
 |---|---|---|
-| 直链（Worker 反代 GitHub Releases） | `https://workdesk-api.poylink.xyz/dl/SuperdreamProject-Setup-1.0.0.exe` | ✅ 已上线（2026-12-01） |
-| GitHub Releases 原始地址 | `https://github.com/roypoy19900-code/superdream-update/releases/download/latest/SuperdreamProject-Setup-1.0.0.exe` | 已上传（132,655,812 B） |
+| 直链（Worker 反代 GitHub Releases） | `https://workdesk-api.poylink.xyz/dl/SuperdreamProject-Setup-1.0.1.exe` | ✅ 已上线（2026-12-02） |
+| GitHub Releases 原始地址 | `https://github.com/roypoy19900-code/superdream-update/releases/download/latest/SuperdreamProject-Setup-1.0.1.exe` | 已上传（132,700,826 B） |
 | 网盘备份 | 见官网通道 B（提取码 xdnt） | 可用 |
 
-安装包 sha256：`ebe022efee9454d85dfb60b82dd1a9f66f29cc9b9db722e313837bfb51436568`
+安装包 sha256：`e7a5dbbe8150111bae0317dbb9b7827a6cc3575c223a9caa689562e75c6521e7`
 
 > 官网下载区自带连通性探测：`/version.json` 通 → 直链按钮点亮；不通 → 按钮置灰并引导走网盘。
 > Worker 部署完成后无需改站点代码，刷新即自动点亮。
@@ -51,10 +51,10 @@ bash deploy/deploy-site.sh
 ```bash
 curl -s --noproxy '*' https://superdream.poylink.xyz/ | grep -o 'meta name="build" content="[^"]*"'
 curl -s --noproxy '*' https://workdesk-api.poylink.xyz/version.json
-curl -sI --noproxy '*' -L https://workdesk-api.poylink.xyz/dl/SuperdreamProject-Setup-1.0.0.exe | grep -i content-length
+curl -sI --noproxy '*' -L https://workdesk-api.poylink.xyz/dl/SuperdreamProject-Setup-1.0.1.exe | grep -i content-length
 ```
 
-正常应依次返回：当前 build 标记、版本 JSON、`132655812`。
+正常应依次返回：当前 build 标记、版本 JSON、`132700826`。
 
 > 本站域名的 curl 需要 `--noproxy '*'`：本机代理会拦截 Cloudflare 域名并返回 000。
 
