@@ -1,8 +1,8 @@
 {
   "version": "1.0.1",
   "url": "https://workdesk-api.poylink.xyz/dl/SuperdreamProject-Setup-1.0.1.exe",
-  "size": 132700826,
+  "size": 132696649,
   "netdisk": "https://pan.baidu.com/s/1K62X8b5oaQ6iSAY9XmogfQ?pwd=xdnt",
-  "sha256": "e7a5dbbe8150111bae0317dbb9b7827a6cc3575c223a9caa689562e75c6521e7",
-  "notes": "v1.0.1：小工具与文件夹同步完整版；新增「新用户部署」+ AI 托管（任意 agent 可协助整理快捷启动与文件夹分类）；截图工具全内置。"
+  "sha256": "26b546c6684f125ee97d0ba493ed06f57bc964e9b927cfc51e67306e3cc44729",
+  "notes": "v1.0.1：小工具与文件夹同步完整版；新增「新用户部署」+ AI 托管（任意 agent 可协助整理快捷启动与文件夹分类）；截图工具全内置（修复另一台电脑截图报错 ERR_FILE_NOT_FOUND，补回 shot 遮罩页面）。"
 }
