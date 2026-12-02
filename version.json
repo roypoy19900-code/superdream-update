@@ -1,8 +1,8 @@
 {
   "version": "1.0.1",
   "url": "https://workdesk-api.poylink.xyz/dl/SuperDream-Setup-1.0.1.exe",
-  "size": 132676904,
+  "size": 132678851,
   "netdisk": "https://pan.baidu.com/s/1K62X8b5oaQ6iSAY9XmogfQ?pwd=xdnt",
-  "sha256": "2aed31b9caafaa17b67320743b75a2ccdd4e675dda47cd97f625cc4f6d308681",
+  "sha256": "e2c6db7c9c36a06757088c3f1337e15b11b7e20ead226124526ab44befdcd374",
   "notes": "v1.0.1 体验版：六大板块（快捷启动 / 小工具 / 智能体仓库 / 文件夹 / 便签 / 待办）；含安装包与卸载双档机制；AI 托管（任意 AI agent 可协助整理快捷启动与文件夹分类）；截图工具全内置。"
 }
