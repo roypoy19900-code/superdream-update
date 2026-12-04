@@ -39,18 +39,31 @@ export default {
     }
 
     // /dl/xxx → GitHub Releases 资产转发
+    // 两个关键改造（2026-12-05，为了解决「迅雷下载慢 / 资源数 1/1」）：
+    //   ① 透传 Range 头 → 上游返回 206，迅雷等下载器才能开多线程分段下载
+    //      （不透传的话它只能单连接整文件拉，这正是「资源数 1/1」的由来）
+    //   ② cf.cacheEverything → 132MB 的 exe 缓存在 Cloudflare 边缘节点，
+    //      第一个用户下完之后所有人本地取，不再实时跨境回源 GitHub
+    //      （.exe 不在 Cloudflare 默认可缓存扩展名列表里，必须显式开）
     if (p.startsWith('/dl/')) {
       const file = p.slice(4);
       const target = `https://github.com/${GH_USER}/${GH_REPO}/releases/download/${RELEASE_TAG}/${file}`;
-      const r = await fetch(target, { redirect: 'follow' });
+      const range = request.headers.get('range');
+      const init = { redirect: 'follow', cf: { cacheEverything: true, cacheTtl: 2592000 } };
+      if (range) init.headers = { Range: range };
+      const r = await fetch(target, init);
       if (!r.ok) {
         return new Response(JSON.stringify({ ok: false, error: 'asset not found', file }), {
           status: 404, headers: JSON_HEADERS,
         });
       }
-      const resp = new Response(r.body, r);
-      resp.headers.set('Access-Control-Allow-Origin', '*');
-      return resp;
+      const h = new Headers(r.headers);
+      h.set('Access-Control-Allow-Origin', '*');
+      h.set('Accept-Ranges', 'bytes');
+      h.set('Cache-Control', 'public, max-age=2592000');
+      // HEAD 探测（下载器常先问大小）：只回头，不回体
+      if (request.method === 'HEAD') return new Response(null, { status: r.status, headers: h });
+      return new Response(r.body, { status: r.status, statusText: r.statusText, headers: h });
     }
 
     // 其它路径 → raw 文件转发（仅允许 .json，防止被当开放代理）
