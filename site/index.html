@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="v1.0.2-trial-2026-12-04T04:20Z">
+<meta name="build" content="v1.0.2-trial-2026-12-05T00:45Z">
 <link rel="canonical" href="https://superdream.poylink.xyz/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://superdream.poylink.xyz/">
@@ -367,6 +367,12 @@ details .a b{color:var(--text)}
 .dl-ch-note{font-family:var(--font-m);font-size:10px;color:var(--dim);letter-spacing:.05em;line-height:1.75;margin-top:13px}
 .dl-ch-note b{color:var(--bio)}
 .dl-ch-note.warn b{color:var(--spark)}
+/* 通道 C 占满整行 */
+.dl-ch.wide{grid-column:1/-1}
+.dl-mirror{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.dl-mirror code{display:block;width:100%;font-family:var(--font-mono);font-size:10.5px;line-height:1.7;color:var(--bio);
+  background:rgba(0,0,0,.42);border:1px solid var(--line);padding:10px 12px;word-break:break-all}
+.dl-mirror .btn-ghost{font-size:11px;padding:8px 14px}
 .btn-lamp[aria-disabled="true"],.btn-lamp[aria-disabled="true"]:hover{
   background:rgba(255,200,50,.13);color:rgba(255,236,190,.42);cursor:not-allowed;
   box-shadow:none;transform:none;filter:none}
@@ -631,6 +637,10 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px}
         <div class="a">开始菜单里有「卸载超梦计划」，也可以从 <b>设置 → 应用</b> 里卸。卸载时会问你一句要不要连本地数据一起删——选「是」，程序、便签、待办、注册表项、快捷方式全部清空，一个字节不剩；选「否」，数据留着，重装后接着用。</div>
       </details>
       <details>
+        <summary>下载很慢 / 迅雷提示「资源数 1/1」？</summary>
+        <div class="a">安装包 126 MB 走 Cloudflare 边缘节点分发，服务器侧已是缓存命中，问题多半在<b>你本地的下载器</b>。三步解决：<br>① 迅雷 / IDM 直接贴下载区的<b>直链地址</b>——通道已支持分段续传（Range），多线程可用；<br>② 仍提示「资源数 1/1」就换下载区的<b>通道 C</b>：GitHub 原始地址，或一键复制 16 线程命令贴进 aria2 / Motrix，单源文件也能跑满带宽；<br>③ 实在不行走<b>通道 B 网盘</b>，永久有效。<br>另外别用「下载器插件版本较低」的旧版内核，升级浏览器再试。</div>
+      </details>
+      <details>
         <summary>Mac 能用吗？</summary>
         <div class="a">目前只支持 <b>Windows 10 / 11（64 位）</b>。</div>
       </details>
@@ -659,6 +669,17 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px}
             <button class="btn-ghost" type="button" id="copy-pwd" data-pwd="xdnt">提取码 <b style="color:var(--bio);letter-spacing:.12em">xdnt</b> · 复制</button>
           </div>
           <p class="dl-ch-note">直链走不通时（公司网络 / 运营商拦截）走这里，永久有效。</p>
+        </div>
+        <div class="dl-ch wide">
+          <span class="dl-ch-tag">通道 C · 加速镜像 · 下载慢就用这里</span>
+          <div class="dl-ch-row">
+            <a class="btn-ghost" href="https://github.com/roypoy19900-code/superdream-update/releases/download/latest/SuperDream-Setup-1.0.2.exe" target="_blank" rel="noopener">GitHub 原始地址 <span class="arr" aria-hidden="true">↗</span></a>
+            <button class="btn-ghost" type="button" id="copy-aria">复制 16 线程下载命令</button>
+          </div>
+          <div class="dl-mirror">
+            <code id="aria-cmd">aria2c -x 16 -s 16 -k 1M -o SuperDream-Setup-1.0.2.exe "https://workdesk-api.poylink.xyz/dl/SuperDream-Setup-1.0.2.exe"</code>
+          </div>
+          <p class="dl-ch-note">通道 A 已支持<b>分段续传</b>（多线程不再是单连接）。若下载器提示「资源数 1/1」，改用通道 C 的 GitHub 原始地址，或把上面命令贴进 aria2 / Motrix —— 单源文件也能开 16 线程跑满带宽。</p>
         </div>
       </div>
       <p class="dl-note"><em>▲</em> 安装包 126 MB · 默认装到 D:\SuperdreamProject（安装时可改）· 开机自启由你勾选 · 卸载可选彻底清空</p>
@@ -719,6 +740,31 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px}
     function done(ok){
       btn.classList.toggle('copied',ok);
       btn.innerHTML=ok?'提取码已复制 ✓':'复制失败，请手动输入 xdnt';
+      setTimeout(function(){btn.classList.remove('copied');btn.innerHTML=label},1800);
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(raw).then(function(){done(true)},function(){done(false)});
+    }else{
+      var ta=document.createElement('textarea');
+      ta.value=raw;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.select();
+      var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+      document.body.removeChild(ta);done(ok);
+    }
+  });
+})();
+
+/* 通道 C：复制 aria2 多线程命令 */
+(function(){
+  var btn=document.getElementById('copy-aria');
+  var cmd=document.getElementById('aria-cmd');
+  if(!btn||!cmd)return;
+  var label=btn.innerHTML;
+  btn.addEventListener('click',function(){
+    var raw=(cmd.textContent||'').trim();
+    function done(ok){
+      btn.classList.toggle('copied',ok);
+      btn.innerHTML=ok?'命令已复制 ✓':'复制失败，请手动选中上方命令';
       setTimeout(function(){btn.classList.remove('copied');btn.innerHTML=label},1800);
     }
     if(navigator.clipboard&&navigator.clipboard.writeText){
