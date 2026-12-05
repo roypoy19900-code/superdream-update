@@ -1,6 +1,6 @@
 {
-  "version": "v1.01.0007",
+  "version": "v1.01.0008",
   "updated": "2026-12-05",
-  "url": "https://raw.githubusercontent.com/roypoy19900-code/superdream-update/main/skill/AI托管-SKILL.md",
-  "notes": "v1.01.0007：新增自更新机制（每次运作前检查远端版本并自动覆盖）；版本号写入文件头；新增版本分流、话术歧义消解、加载后版本选择提示、寻汇特别版本（A/B/C/D/E 五段）。"
+  "url": "https://workdesk-api.poylink.xyz/skill/SKILL.md",
+  "notes": "v1.01.0008：SKILL 自更新端点改为官网 API（GitHub raw 仅作 Worker 上游）；客户端只请求 /skill.json 与 /skill/SKILL.md，发现新版本后备份、覆盖当前加载的 SKILL.md，并立即重新读取最新版。"
 }
