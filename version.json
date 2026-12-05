@@ -1,10 +1,10 @@
 {
-  "version": "1.0.4",
-  "url": "https://workdesk-api.poylink.xyz/dl/SuperDream-Setup-1.0.4.exe",
-  "size": 132698331,
+  "version": "1.0.4.001",
+  "url": "https://workdesk-api.poylink.xyz/dl/SuperDream-Setup-1.0.4.001.exe",
+  "size": 132703264,
   "netdisk": "https://pan.baidu.com/s/1K62X8b5oaQ6iSAY9XmogfQ?pwd=xdnt",
-  "sha256": "8222b8c94c9a2fd67c59bf3baa1817dc152ed58fea5deeaee59e8b715428f5cf",
-  "notes": "v1.0.4 体验版：六大板块（快捷启动 / 小工具 / 智能体仓库 / 文件夹 / 便签 / 待办）；静默更新（界面秒级热更、新版本退出后自动生效）与官网入口；含安装包与卸载双档机制；AI 托管（任意 AI agent 可协助整理快捷启动与文件夹分类）；截图工具全内置。v1.0.4：更新引擎重构——下载支持断点续传（断了不用重下）、解压改用系统 tar（快一个数量级）、设置页「关于与更新」实时显示下载与换包进度。",
+  "sha256": "1a3a8c5086862f78047479e973a7ad04995ec398a9a8b84d9b99b7336232957c",
+  "notes": "v1.0.4.001 体验版：六大板块（快捷启动 / 小工具 / 智能体仓库 / 文件夹 / 便签 / 待办）；静默更新（界面秒级热更、新版本退出后自动生效）与官网入口；含安装包与卸载双档机制；AI 托管（任意 AI agent 可协助整理快捷启动与文件夹分类）；截图工具全内置。v1.0.4：更新引擎重构——下载支持断点续传（断了不用重下）、解压改用系统 tar（快一个数量级）、设置页「关于与更新」实时显示下载与换包进度。v1.0.4.001：安装包内置 AI 托管 SKILL 升级至 v1.01.0009，新用户部署即推送最新版。",
   "ui": {
     "version": "2026.12.05.2",
     "url": "https://workdesk-api.poylink.xyz/dl/quick-launch-2077-2026.12.05.2.html",
@@ -13,8 +13,8 @@
   },
   "core": {
     "version": "1.0.4-2026.12.05.2",
-    "url": "https://workdesk-api.poylink.xyz/dl/SDW-core-1.0.4.zip",
-    "sha256": "33f7b79891d8ea661934e2c2f0bb415887f23d0c5839a2cf1a1ce0c009623f23",
-    "size": 22185680
+    "url": "https://workdesk-api.poylink.xyz/dl/SDW-core-1.0.4.001.zip",
+    "sha256": "1888d8c8a4e1704b9c4b6278462b4eb1865b8515cae2004a45b539b4759245af",
+    "size": 22187616
   }
 }
