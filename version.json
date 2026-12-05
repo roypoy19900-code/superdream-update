@@ -1,20 +1,20 @@
 {
-  "version": "1.0.2",
-  "url": "https://workdesk-api.poylink.xyz/dl/SuperDream-Setup-1.0.2.exe",
-  "size": 132687293,
+  "version": "1.0.3",
+  "url": "https://workdesk-api.poylink.xyz/dl/SuperDream-Setup-1.0.3.exe",
+  "size": 132697909,
   "netdisk": "https://pan.baidu.com/s/1K62X8b5oaQ6iSAY9XmogfQ?pwd=xdnt",
-  "sha256": "b6b8220e88243fda3ec28883439c6e7a2aff3bfc0e50c33583c731c8f71a63f3",
-  "notes": "v1.0.2 体验版：六大板块（快捷启动 / 小工具 / 智能体仓库 / 文件夹 / 便签 / 待办）；新增静默更新（界面秒级热更、新版本退出后自动生效）与官网入口；含安装包与卸载双档机制；AI 托管（任意 AI agent 可协助整理快捷启动与文件夹分类）；截图工具全内置。",
+  "sha256": "c3f6e57da756ef8cd5278705c3c05c8b932a0e64bead812a46728b2aca722b86",
+  "notes": "v1.0.3 体验版：六大板块（快捷启动 / 小工具 / 智能体仓库 / 文件夹 / 便签 / 待办）；静默更新（界面秒级热更、新版本退出后自动生效）与官网入口；含安装包与卸载双档机制；AI 托管（任意 AI agent 可协助整理快捷启动与文件夹分类）；截图工具全内置。",
   "ui": {
-    "version": "2026.12.04.1",
-    "url": "https://workdesk-api.poylink.xyz/dl/quick-launch-2077.html",
-    "sha256": "52485cfea0b87c344ed5000a181c9165920736820e0bb530b6580a8d595c2591",
-    "size": 359406
+    "version": "2026.12.05.1",
+    "url": "https://workdesk-api.poylink.xyz/dl/quick-launch-2077-2026.12.05.1.html",
+    "sha256": "5c23d09a991d59896038579b19e86f2c80f27c98cda0332c3a2d663eaf3df271",
+    "size": 359416
   },
   "core": {
-    "version": "1.0.2-2026.12.04.1",
-    "url": "https://workdesk-api.poylink.xyz/dl/SDW-win32-x64.zip",
-    "sha256": "9c5cc348988c85aefd00e178b9fdcb00a429d1e457e4d9db0cfe79ef4f7c70be",
-    "size": 180611120
+    "version": "1.0.3-2026.12.05.1",
+    "url": "https://workdesk-api.poylink.xyz/dl/SDW-core-1.0.3.zip",
+    "sha256": "5b7385c9db04ee1aab6826b551b321e36118edc9227f286c4410c83c49e9f5dc",
+    "size": 22182864
   }
 }
