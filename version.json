@@ -1,20 +1,20 @@
 {
-  "version": "1.0.3",
-  "url": "https://workdesk-api.poylink.xyz/dl/SuperDream-Setup-1.0.3.exe",
-  "size": 132697909,
+  "version": "1.0.4",
+  "url": "https://workdesk-api.poylink.xyz/dl/SuperDream-Setup-1.0.4.exe",
+  "size": 132698331,
   "netdisk": "https://pan.baidu.com/s/1K62X8b5oaQ6iSAY9XmogfQ?pwd=xdnt",
-  "sha256": "c3f6e57da756ef8cd5278705c3c05c8b932a0e64bead812a46728b2aca722b86",
-  "notes": "v1.0.3 体验版：六大板块（快捷启动 / 小工具 / 智能体仓库 / 文件夹 / 便签 / 待办）；静默更新（界面秒级热更、新版本退出后自动生效）与官网入口；含安装包与卸载双档机制；AI 托管（任意 AI agent 可协助整理快捷启动与文件夹分类）；截图工具全内置。",
+  "sha256": "8222b8c94c9a2fd67c59bf3baa1817dc152ed58fea5deeaee59e8b715428f5cf",
+  "notes": "v1.0.4 体验版：六大板块（快捷启动 / 小工具 / 智能体仓库 / 文件夹 / 便签 / 待办）；静默更新（界面秒级热更、新版本退出后自动生效）与官网入口；含安装包与卸载双档机制；AI 托管（任意 AI agent 可协助整理快捷启动与文件夹分类）；截图工具全内置。v1.0.4：更新引擎重构——下载支持断点续传（断了不用重下）、解压改用系统 tar（快一个数量级）、设置页「关于与更新」实时显示下载与换包进度。",
   "ui": {
-    "version": "2026.12.05.1",
-    "url": "https://workdesk-api.poylink.xyz/dl/quick-launch-2077-2026.12.05.1.html",
-    "sha256": "5c23d09a991d59896038579b19e86f2c80f27c98cda0332c3a2d663eaf3df271",
-    "size": 359416
+    "version": "2026.12.05.2",
+    "url": "https://workdesk-api.poylink.xyz/dl/quick-launch-2077-2026.12.05.2.html",
+    "sha256": "0125644e4728e8ddde75838015d1fc88d84e1a70da4b163000da7b879b13b450",
+    "size": 359970
   },
   "core": {
-    "version": "1.0.3-2026.12.05.1",
-    "url": "https://workdesk-api.poylink.xyz/dl/SDW-core-1.0.3.zip",
-    "sha256": "5b7385c9db04ee1aab6826b551b321e36118edc9227f286c4410c83c49e9f5dc",
-    "size": 22182864
+    "version": "1.0.4-2026.12.05.2",
+    "url": "https://workdesk-api.poylink.xyz/dl/SDW-core-1.0.4.zip",
+    "sha256": "33f7b79891d8ea661934e2c2f0bb415887f23d0c5839a2cf1a1ce0c009623f23",
+    "size": 22185680
   }
 }
