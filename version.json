@@ -1,10 +1,10 @@
 {
-  "version": "1.0.4.006",
-  "url": "https://workdesk-api.poylink.xyz/dl/SuperDream-Setup-1.0.4.006.exe",
-  "size": 133311075,
+  "version": "1.0.4.007",
+  "url": "https://workdesk-api.poylink.xyz/dl/SuperDream-Setup-1.0.4.007.exe",
+  "size": 133362785,
   "netdisk": "https://pan.baidu.com/s/1K62X8b5oaQ6iSAY9XmogfQ?pwd=xdnt",
-  "sha256": "f6e1799d1f87348518534e543d40df44068b3927d7c314feea26e71fec0fbc64",
-  "notes": "v1.0.4.006：新增独立启动器（无窗口常驻，退出后原子换包、失败整目录回滚），彻底解决「下载好了却应用不上」；下载改为 8 线程分片 + 断点续传 + 双源切换；更新就绪后页顶黄色提示只留「立即更新」，不点即稍后（7 天静默）。待办板块重做（页顶待办事项/期限待办事项、勾选完成进历史保留 7 天）；备份收窄为客户管理·驾驶舱·牛马·待办四类，完整保留启动项与程序路径。",
+  "sha256": "ed9034a805f4afdb746ee0cfabd802c198e07f5e4a72a7d2583dfd757cdca21c",
+  "notes": "v1.0.4.007：整体界面换成浅色清爽办公风（紫主色、中等圆角、中文黑体 + Rajdhani 英文数字），14–15 寸笔记本默认紧凑密度；工具箱重构为「办公类 / 其他」双 tab，自定义工具支持网址 / exe / bat 自动判类型，新增理财计算器（15/30/91/182 天单利）；待办页改为「今天 / 明天」两列，逾期压成一行可展开；新增工作日节奏倒数（法定节假日与调休、四档工作制、大小周基准），顶栏与待办页各一个入口；备份新增 workdays 字段，旧备份导入缺键保留本机值。",
   "ui": {
     "version": "2026.12.05.7",
     "url": "https://workdesk-api.poylink.xyz/dl/quick-launch-2077-2026.12.05.7.html",
