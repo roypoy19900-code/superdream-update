@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="v1.0.4.001-trial-2026-12-06T00:31Z">
+<meta name="build" content="v1.0.4.007-trial-2026-12-09T03:30Z">
 <link rel="canonical" href="https://superdream.poylink.xyz/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://superdream.poylink.xyz/">
@@ -592,6 +592,41 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px}
     </div>
     <div class="log-list">
       <div class="log-item reveal">
+        <div class="log-ver">v1.0.4.007<small>2026-12-09</small></div>
+        <div class="log-body">
+          <h4>浅色新界面 · 工作日节奏</h4>
+          <p>整体换成<b>浅色清爽办公风</b>：紫色主色、柔和圆角，中文用黑体、英文数字用 Rajdhani；14–15 寸笔记本自动进<b>紧凑档</b>，一屏能多看两成内容。工具箱重做为<b>「办公类 / 其他」双页签</b>：常用功能排在前面，自定义工具直接粘网址或选 exe / bat 就能加（自动判类型），并新增<b>理财计算器</b>（15 / 30 / 91 / 182 天单利）。待办页改为<b>「今天 / 明天」两列并排</b>，逾期压成一行点开看。新增<b>工作日节奏</b>：顶栏与待办页都能看到「距休息 / 距上班」的天数，法定节假日、调休、单休 / 双休、大小周都能按自己的情况设。</p>
+        </div>
+      </div>
+      <div class="log-item reveal">
+        <div class="log-ver">v1.0.4.006<small>2026-12-08</small></div>
+        <div class="log-body">
+          <h4>独立启动器 · 更新真正落地</h4>
+          <p>新增无窗口的 <b>SDWLauncher</b>：负责拉起主程序、并在退出后<b>原子换包</b>，失败自动整目录回滚——彻底解决「下载好了却永远停在旧版本」。下载改为 <b>8 线程分片 + 断点续传 + 双源切换</b>，大包明显更快；更新就绪后页顶出黄色提示，只留一个「立即更新」，不点即稍后（7 天静默）。待办板块重做：页顶「待办事项 / 期限待办事项」，勾选完成进「历史待办」保留 7 天；备份收窄到 客户管理 · 驾驶舱 · 牛马 · 待办 四类，并<b>完整保留启动项与程序路径</b>。</p>
+        </div>
+      </div>
+      <div class="log-item reveal">
+        <div class="log-ver">v1.0.4.004<small>2026-12-07</small></div>
+        <div class="log-body">
+          <h4>修复偶发「sha256 更新失败」</h4>
+          <p>内核热更不再复用旧版本残留的半成品文件——每次从头下载并校验，失败还会自动重试一次。之前偶发的"更新失败"多数是这个原因，现已修复；老用户退出后自动换包即可获得。</p>
+        </div>
+      </div>
+      <div class="log-item reveal">
+        <div class="log-ver">v1.0.4.003<small>2026-12-07</small></div>
+        <div class="log-body">
+          <h4>更新更可靠 · 成功看得见</h4>
+          <p>静默更新写入后<b>读回校验</b>磁盘版本，写失败不再"假装成功"；下载或落盘失败会在右下角状态条<b>显示原因</b>。更新成功后状态条出现<b>「重启生效」按钮</b>，一键重启立即看到新版本，不用再猜有没有更新成功。</p>
+        </div>
+      </div>
+      <div class="log-item reveal">
+        <div class="log-ver">v1.0.4.002<small>2026-12-07</small></div>
+        <div class="log-body">
+          <h4>四大板块改名 · 重装即见</h4>
+          <p>快捷启动 / 小工具 / 智能体仓库 / 文件夹 更名为 <b>驾驶舱 / 工具箱 / 无感情的牛马 / 资料室</b>，并已打进安装包——<b>新装或重装立即看到</b>，不必再等静默热更。右下角新增<b>常驻更新状态条</b>，实时显示版本与更新进度，更新后自动复检并提示「已是最新版本」；同时内置聚焦优先启动与便签归位。</p>
+        </div>
+      </div>
+      <div class="log-item reveal">
         <div class="log-ver">v1.0.4.001<small>2026-12-06</small></div>
         <div class="log-body">
           <h4>安装包内置 AI 托管 SKILL v1.01.0009</h4>
@@ -675,12 +710,12 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px}
   <div class="wrap">
     <div class="dl-panel reveal">
       <h2>下载「超梦计划」</h2>
-      <p class="dl-ver">VERSION 1.0.4.001 · 2026-12-06 · SUPERDREAM PROJECT</p>
+      <p class="dl-ver">VERSION 1.0.4.007 · 2026-12-09 · SUPERDREAM PROJECT</p>
       <div class="dl-channels">
         <div class="dl-ch primary">
           <span class="dl-ch-tag">通道 A · 直链下载</span>
           <div class="dl-ch-row">
-            <a class="btn-lamp big" id="dl-direct" href="https://workdesk-api.poylink.xyz/dl/SuperDream-Setup-1.0.4.001.exe" aria-disabled="true">直链下载 · 127 MB</a>
+            <a class="btn-lamp big" id="dl-direct" href="https://workdesk-api.poylink.xyz/dl/SuperDream-Setup-1.0.4.007.exe" aria-disabled="true">直链下载 · 127 MB</a>
           </div>
           <p class="dl-ch-note" id="dl-state">检测通道中……</p>
         </div>
@@ -695,11 +730,11 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px}
         <div class="dl-ch wide">
           <span class="dl-ch-tag">通道 C · 加速镜像 · 下载慢就用这里</span>
           <div class="dl-ch-row">
-            <a class="btn-ghost" href="https://github.com/roypoy19900-code/superdream-update/releases/download/latest/SuperDream-Setup-1.0.4.001.exe" target="_blank" rel="noopener">GitHub 原始地址 <span class="arr" aria-hidden="true">↗</span></a>
+            <a class="btn-ghost" href="https://github.com/roypoy19900-code/superdream-update/releases/download/latest/SuperDream-Setup-1.0.4.007.exe" target="_blank" rel="noopener">GitHub 原始地址 <span class="arr" aria-hidden="true">↗</span></a>
             <button class="btn-ghost" type="button" id="copy-aria">复制 16 线程下载命令</button>
           </div>
           <div class="dl-mirror">
-            <code id="aria-cmd">aria2c -x 16 -s 16 -k 1M -o SuperDream-Setup-1.0.4.001.exe "https://workdesk-api.poylink.xyz/dl/SuperDream-Setup-1.0.4.001.exe"</code>
+            <code id="aria-cmd">aria2c -x 16 -s 16 -k 1M -o SuperDream-Setup-1.0.4.007.exe "https://workdesk-api.poylink.xyz/dl/SuperDream-Setup-1.0.4.007.exe"</code>
           </div>
           <p class="dl-ch-note">通道 A 已支持<b>分段续传</b>（多线程不再是单连接）。若下载器提示「资源数 1/1」，改用通道 C 的 GitHub 原始地址，或把上面命令贴进 aria2 / Motrix —— 单源文件也能开 16 线程跑满带宽。</p>
         </div>
