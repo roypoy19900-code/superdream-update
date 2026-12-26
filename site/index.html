@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="v1.0.4.007-trial-2026-12-09T03:30Z">
+<meta name="build" content="v1.0.4.016-trial-2026-12-26T17:25Z">
 <link rel="canonical" href="https://superdream.poylink.xyz/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://superdream.poylink.xyz/">
@@ -10,7 +10,7 @@
 <meta property="og:description" content="本地优先的个人工作台：快捷启动、小工具、智能体仓库、文件夹、便签、待办。Windows 安装包 127 MB，数据不出你的电脑。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>超梦计划 · 把一整天收进一张工作台</title>
-<meta name="description" content="超梦计划 SUPERDREAM PROJECT — 本地优先的个人工作台。快捷启动、小工具、智能体仓库、文件夹、便签、待办，六大板块挤在一个窗口里。Windows 安装包 127 MB，默认装 D 盘，自启可选，卸载可彻底清空，数据不出你的电脑。">
+<meta name="description" content="超梦计划 SUPERDREAM PROJECT — 本地优先的个人工作台。驾驶舱、客户管理台、工具箱、无感情的牛马、资料室、便签、待办，七大板块挤在一个窗口里。Windows 安装包 127 MB，默认装 D 盘，自启可选，卸载可彻底清空，数据不出你的电脑。">
 <style>
 /* ══════════════════════════════════════════════
    双生超梦 · 设计系统
@@ -574,8 +574,8 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px}
     <div class="signal-box reveal">
       <span class="sig-tag">SIGNAL // 体验版</span>
       <h2>这是用户体验版</h2>
-      <p class="sig-banner"><i></i>TRIAL BUILD — <b>六大板块 · 专注日常</b></p>
-      <p>超梦计划体验版<b>聚焦六大板块</b>：快捷启动、小工具、智能体仓库、文件夹、便签、待办——把一整天要用的东西收进一个窗口。</p>
+      <p class="sig-banner"><i></i>TRIAL BUILD — <b>七大板块 · 客户管理全开</b></p>
+      <p>超梦计划体验版<b>开放七大板块</b>：驾驶舱、客户管理台、工具箱、无感情的牛马、资料室、便签、待办——把一整天要用的东西收进一个窗口。</p>
       <p class="sig-claim">安装与卸载同样干净利落：<b>一个安装包，双档卸载</b>——卸载时可选保留数据，或连本地资料一起彻底清空，一个字节不剩。</p>
       <p>它还带一个贴心的能力：<b>AI 托管</b>。把一份「AI 托管包」交给任意 AI agent，它就能帮你在电脑上整理快捷启动、给文件夹分好类——你不需要会写提示词，点一下就行。</p>
       <p class="sig-end">—— 保持超越 · SEQUENCE IN PLAN</p>
@@ -591,6 +591,69 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px}
       <h2>更新日志</h2>
     </div>
     <div class="log-list">
+      <div class="log-item reveal">
+        <div class="log-ver">v1.0.4.016<small>2026-12-26</small></div>
+        <div class="log-body">
+          <h4>多图拼接「小图整览」预览</h4>
+          <p>多图拼接的画布默认按比例<b>缩放整览</b>，长图不再被撑满、无需滚动即可一眼看全拼接效果；预览区可切换<b>适应 / 50% / 100%</b>或自定义倍率，右上角实时显示预览倍率与<b>成品尺寸</b>。同时修复了长拼接「宽」设置不生效的问题——导出现在真正按设定宽度出图。</p>
+        </div>
+      </div>
+      <div class="log-item reveal">
+        <div class="log-ver">v1.0.4.015<small>2026-12-25</small></div>
+        <div class="log-body">
+          <h4>工具箱新增「多图拼接」</h4>
+          <p>工具箱（03）「办公类」新增第 09 项<b>多图拼接</b>：支持<b>自由拼接 / 九宫格 / 长拼接</b>三种模式，拖入图片即可白底合成；九宫格和长拼接支持统一规格（裁剪 / 留白 / 拉伸）、双击还原、微调。导出 PNG / JPG 复用现有「另存为…」输出机制，不另造通道。</p>
+        </div>
+      </div>
+      <div class="log-item reveal">
+        <div class="log-ver">v1.0.4.014<small>2026-12-25</small></div>
+        <div class="log-body">
+          <h4>驾驶舱新增「文件夹」启动项</h4>
+          <p>驾驶舱（01）现在可以把常用<b>文件夹</b>做成启动卡片：新增或编辑入口时类型下拉可选「文件夹」，用系统目录选择器选好目录，保存后与现有卡片同款同交互，点击即用资源管理器打开。拖入目录也会自动识别。需要<b>管理员权限（UAC）</b>的软件，可以先打开它所在文件夹再手动双击，绕过提权限制。</p>
+        </div>
+      </div>
+      <div class="log-item reveal">
+        <div class="log-ver">v1.0.4.013<small>2026-12-24</small></div>
+        <div class="log-body">
+          <h4>可靠性加固 · 更不容易卡死或丢数据</h4>
+          <p>启动程序被安全软件拦截（EACCES）或文件失效时，不再弹出错误框、也不再让整个软件「点了没反应」，改为明确提示并写入启动日志。本地保存失败会自动回滚，杜绝「界面显示已保存、实际没写进去」。另新增<b>每日自动备份</b>到「文档\超梦计划备份」，保留最近 14 份，升级或误删前多一层保险。</p>
+        </div>
+      </div>
+      <div class="log-item reveal">
+        <div class="log-ver">v1.0.4.012<small>2026-12-24</small></div>
+        <div class="log-body">
+          <h4>修复热更 sha256 校验失败</h4>
+          <p>011 上线后部分客户端更新提示「sha256 不匹配」。排查发现内容分发网络对 HTML 响应自动注入了一段 367 字节统计脚本，导致下载文件与清单哈希不一致。现已将下载通道改为二进制流并禁用边缘改写，更新器同步声明二进制接收、绕开本地旧缓存；升级后热更恢复正常，客户管理台与全部数据不受影响。</p>
+        </div>
+      </div>
+      <div class="log-item reveal">
+        <div class="log-ver">v1.0.4.011<small>2026-12-24</small></div>
+        <div class="log-body">
+          <h4>客户管理台 · 全面开放</h4>
+          <p>解除体验版对客户管理台的隐藏，恢复与完整版一致的<b>七大板块</b>与 <b>01–07</b> 编号：客户管理台回到 <b>02</b>，意向客户、冷线索、客户基础字段、跟进记录、报价与转化全量可用。原有客户数据与本地存储 key 完全保留，升级后直接可见，无需重新录入。</p>
+        </div>
+      </div>
+      <div class="log-item reveal">
+        <div class="log-ver">v1.0.4.010<small>2026-12-21</small></div>
+        <div class="log-body">
+          <h4>一眼就看见 · 待办更有分量</h4>
+          <p>驾驶舱与待办页的<strong>期限待办卡</strong>改成英雄卡：淡紫渐变底、加粗大数字与徽章，空态也清清楚楚。引入第 4 色<strong>青绿</strong>（完成 / 明天）配合<strong>粉红逾期</strong>、<strong>琥珀临近</strong>，顶部待办条按到期状态显示四色圆点。中文随包 <strong>HarmonyOS Sans SC</strong>、数字用 <strong>JetBrains Mono</strong>，离线也能显示，不再依赖系统字体。</p>
+        </div>
+      </div>
+      <div class="log-item reveal">
+        <div class="log-ver">v1.0.4.009<small>2026-12-10</small></div>
+        <div class="log-body">
+          <h4>打开这一件事，只留一条路</h4>
+          <p>驾驶舱（01）和工具箱（03）的「打开」以前是<b>两条独立管线</b>——同一个程序，驾驶舱能开、工具箱却说没授权，点击后还要卡上一两秒。现在收成<b>一条管线</b>：先看<b>文件证据</b>（数字签名 / 所在文件夹 / 系统探测），命中就<b>直接打开、不再问</b>；没签名的小工具<b>首次启动确认一次</b>（可信任发布者、整个文件夹或只信这一个），之后长期免问。卡片上只在你确实还不信任时出<b>「待确认」</b>徽标，路径失效会标出来。右键「重新定位 exe」与「编辑」合成一个入口；手动添加程序时，路径框下面会给<b>灰字预检</b>（已找到 / 路径不存在 / 首次确认）。同时修好了「点了打开没反应」——旧版聚焦失败也当作成功，现在失败就老老实实启动。</p>
+        </div>
+      </div>
+      <div class="log-item reveal">
+        <div class="log-ver">v1.0.4.008<small>2026-12-09</small></div>
+        <div class="log-body">
+          <h4>更新更稳 · 失败可查</h4>
+          <p>修复代理环境下「检查更新」一直报 <b>检查失败</b> 的问题：清单与下载增加<b>直连兜底</b>，失败后 <b>3 分钟 / 10 分钟</b> 自动补查，清单预备<b>官网备用源</b>，并把每次检查与下载写入 <b>update.log</b> 便于定位。同时修正关于页在检查失败时仍显示绿字「已是最新版本」，以及没有待应用更新时按钮常驻的问题。</p>
+        </div>
+      </div>
       <div class="log-item reveal">
         <div class="log-ver">v1.0.4.007<small>2026-12-09</small></div>
         <div class="log-body">
@@ -710,12 +773,12 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px}
   <div class="wrap">
     <div class="dl-panel reveal">
       <h2>下载「超梦计划」</h2>
-      <p class="dl-ver">VERSION 1.0.4.007 · 2026-12-09 · SUPERDREAM PROJECT</p>
+      <p class="dl-ver">VERSION 1.0.4.016 · 2026-12-26 · SUPERDREAM PROJECT</p>
       <div class="dl-channels">
         <div class="dl-ch primary">
           <span class="dl-ch-tag">通道 A · 直链下载</span>
           <div class="dl-ch-row">
-            <a class="btn-lamp big" id="dl-direct" href="https://workdesk-api.poylink.xyz/dl/SuperDream-Setup-1.0.4.007.exe" aria-disabled="true">直链下载 · 127 MB</a>
+            <a class="btn-lamp big" id="dl-direct" href="https://workdesk-api.poylink.xyz/dl/SuperDream-Setup-1.0.4.016.exe" aria-disabled="true">直链下载 · 127 MB</a>
           </div>
           <p class="dl-ch-note" id="dl-state">检测通道中……</p>
         </div>
@@ -730,11 +793,11 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px}
         <div class="dl-ch wide">
           <span class="dl-ch-tag">通道 C · 加速镜像 · 下载慢就用这里</span>
           <div class="dl-ch-row">
-            <a class="btn-ghost" href="https://github.com/roypoy19900-code/superdream-update/releases/download/latest/SuperDream-Setup-1.0.4.007.exe" target="_blank" rel="noopener">GitHub 原始地址 <span class="arr" aria-hidden="true">↗</span></a>
+            <a class="btn-ghost" href="https://github.com/roypoy19900-code/superdream-update/releases/download/latest/SuperDream-Setup-1.0.4.016.exe" target="_blank" rel="noopener">GitHub 原始地址 <span class="arr" aria-hidden="true">↗</span></a>
             <button class="btn-ghost" type="button" id="copy-aria">复制 16 线程下载命令</button>
           </div>
           <div class="dl-mirror">
-            <code id="aria-cmd">aria2c -x 16 -s 16 -k 1M -o SuperDream-Setup-1.0.4.007.exe "https://workdesk-api.poylink.xyz/dl/SuperDream-Setup-1.0.4.007.exe"</code>
+            <code id="aria-cmd">aria2c -x 16 -s 16 -k 1M -o SuperDream-Setup-1.0.4.016.exe "https://workdesk-api.poylink.xyz/dl/SuperDream-Setup-1.0.4.016.exe"</code>
           </div>
           <p class="dl-ch-note">通道 A 已支持<b>分段续传</b>（多线程不再是单连接）。若下载器提示「资源数 1/1」，改用通道 C 的 GitHub 原始地址，或把上面命令贴进 aria2 / Motrix —— 单源文件也能开 16 线程跑满带宽。</p>
         </div>
