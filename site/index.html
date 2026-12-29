@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="v1.0.4.017-trial-2026-12-29T23:08Z">
+<meta name="build" content="v1.0.4.018-trial-2026-12-30T01:51Z">
 <link rel="canonical" href="https://superdream.poylink.xyz/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://superdream.poylink.xyz/">
@@ -592,6 +592,13 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px}
     </div>
     <div class="log-list">
       <div class="log-item reveal">
+        <div class="log-ver">v1.0.4.018<small>2026-12-30</small></div>
+        <div class="log-body">
+          <h4>修复九宫格无显示</h4>
+          <p>修复多图拼接「九宫格」模式上传图片后<b>无显示</b>的回归问题——布局计算误用未定义变量，导致画布尺寸塌成 1px。现已修正，九宫格图片正常按 3×3 网格排布显示。</p>
+        </div>
+      </div>
+      <div class="log-item reveal">
         <div class="log-ver">v1.0.4.017<small>2026-12-29</small></div>
         <div class="log-body">
           <h4>多图拼接实时预览</h4>
@@ -780,12 +787,12 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px}
   <div class="wrap">
     <div class="dl-panel reveal">
       <h2>下载「超梦计划」</h2>
-      <p class="dl-ver">VERSION 1.0.4.017 · 2026-12-29 · SUPERDREAM PROJECT</p>
+      <p class="dl-ver">VERSION 1.0.4.018 · 2026-12-30 · SUPERDREAM PROJECT</p>
       <div class="dl-channels">
         <div class="dl-ch primary">
           <span class="dl-ch-tag">通道 A · 直链下载</span>
           <div class="dl-ch-row">
-            <a class="btn-lamp big" id="dl-direct" href="https://workdesk-api.poylink.xyz/dl/SuperDream-Setup-1.0.4.017.exe" aria-disabled="true">直链下载 · 127 MB</a>
+            <a class="btn-lamp big" id="dl-direct" href="https://workdesk-api.poylink.xyz/dl/SuperDream-Setup-1.0.4.018.exe" aria-disabled="true">直链下载 · 127 MB</a>
           </div>
           <p class="dl-ch-note" id="dl-state">检测通道中……</p>
         </div>
@@ -800,11 +807,11 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px}
         <div class="dl-ch wide">
           <span class="dl-ch-tag">通道 C · 加速镜像 · 下载慢就用这里</span>
           <div class="dl-ch-row">
-            <a class="btn-ghost" href="https://github.com/roypoy19900-code/superdream-update/releases/download/latest/SuperDream-Setup-1.0.4.017.exe" target="_blank" rel="noopener">GitHub 原始地址 <span class="arr" aria-hidden="true">↗</span></a>
+            <a class="btn-ghost" href="https://github.com/roypoy19900-code/superdream-update/releases/download/latest/SuperDream-Setup-1.0.4.018.exe" target="_blank" rel="noopener">GitHub 原始地址 <span class="arr" aria-hidden="true">↗</span></a>
             <button class="btn-ghost" type="button" id="copy-aria">复制 16 线程下载命令</button>
           </div>
           <div class="dl-mirror">
-            <code id="aria-cmd">aria2c -x 16 -s 16 -k 1M -o SuperDream-Setup-1.0.4.017.exe "https://workdesk-api.poylink.xyz/dl/SuperDream-Setup-1.0.4.017.exe"</code>
+            <code id="aria-cmd">aria2c -x 16 -s 16 -k 1M -o SuperDream-Setup-1.0.4.018.exe "https://workdesk-api.poylink.xyz/dl/SuperDream-Setup-1.0.4.018.exe"</code>
           </div>
           <p class="dl-ch-note">通道 A 已支持<b>分段续传</b>（多线程不再是单连接）。若下载器提示「资源数 1/1」，改用通道 C 的 GitHub 原始地址，或把上面命令贴进 aria2 / Motrix —— 单源文件也能开 16 线程跑满带宽。</p>
         </div>
